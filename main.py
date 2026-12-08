@@ -37,12 +37,8 @@ def complete_task(task_id: int):
 def reopen_task(task_id: int):
     for task in tasks:
         if task["id"] == task_id:
-            if task["completed"] is False:
-                return {
-                    "message": "La tarea ya está pendiente",
-                    "task": task
-                }
-
+            if not task["completed"]:
+                return {**task, "message": "La tarea ya está pendiente"}
             task["completed"] = False
             return task
 
@@ -50,3 +46,4 @@ def reopen_task(task_id: int):
         status_code=404,
         detail="Tarea no encontrada"
     )
+
